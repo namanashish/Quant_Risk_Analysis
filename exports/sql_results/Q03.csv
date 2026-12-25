@@ -1,0 +1,25 @@
+trader_id,trader_name,desk,closed_trades,net_pnl,pnl_rank
+13,Trader 13,Directional,2052,136162,1
+6,Trader 06,Curve,2120,128984,2
+20,Trader 20,Relative Value,1985,99436,3
+5,Trader 05,Relative Value,1997,65116,4
+19,Trader 19,Directional,2051,64520,5
+12,Trader 12,Curve,2095,41386,6
+4,Trader 04,Directional,2183,28940,7
+11,Trader 11,Relative Value,2026,24188,8
+22,Trader 22,Directional,2002,20168,9
+10,Trader 10,Directional,2053,10734,10
+18,Trader 18,Curve,2109,-15474,11
+3,Trader 03,Curve,2040,-39026,12
+17,Trader 17,Relative Value,2102,-46062,13
+7,Trader 07,Directional,2019,-61382,14
+24,Trader 24,Curve,2128,-62062,15
+23,Trader 23,Relative Value,2058,-87346,16
+8,Trader 08,Relative Value,2043,-93868,17
+1,Trader 01,Directional,2101,-97084,18
+9,Trader 09,Curve,2069,-104274,19
+2,Trader 02,Relative Value,2071,-105214,20
+16,Trader 16,Directional,2088,-112814,21
+15,Trader 15,Curve,2053,-178378,22
+14,Trader 14,Relative Value,2089,-181326,23
+21,Trader 21,Curve,1966,-189688,24

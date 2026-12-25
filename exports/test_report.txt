@@ -1,0 +1,19 @@
+test_all_analytics_queries (__main__.ProjectTests.test_all_analytics_queries) ... ok
+test_benchmark_same_result (__main__.ProjectTests.test_benchmark_same_result) ... ok
+test_closed_open_nulls_and_time_order (__main__.ProjectTests.test_closed_open_nulls_and_time_order) ... ok
+test_drawdown_independent_calculation (__main__.ProjectTests.test_drawdown_independent_calculation) ... ok
+test_fill_economics (__main__.ProjectTests.test_fill_economics) ... ok
+test_foreign_keys (__main__.ProjectTests.test_foreign_keys) ... ok
+test_ledger_reconciliation (__main__.ProjectTests.test_ledger_reconciliation) ... ok
+test_leg_exposure_reconcile (__main__.ProjectTests.test_leg_exposure_reconcile) ... ok
+test_loss_streak_edge_case (__main__.ProjectTests.test_loss_streak_edge_case) ... ok
+test_reconciliation_queries (__main__.ProjectTests.test_reconciliation_queries) ... ok
+test_revision_ties_and_anti_join (__main__.ProjectTests.test_revision_ties_and_anti_join) ... ok
+test_streaks_independent_calculation (__main__.ProjectTests.test_streaks_independent_calculation) ... ok
+test_structure_ratios (__main__.ProjectTests.test_structure_ratios) ... ok
+test_table_count_and_manifest (__main__.ProjectTests.test_table_count_and_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.787s
+
+OK

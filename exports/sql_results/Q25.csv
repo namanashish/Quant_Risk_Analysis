@@ -1,0 +1,17 @@
+market,structure_type,direction_name,trades,pnl
+BZ,Defly,Short,605,-60380
+BZ,Defly,Long,658,-54644
+BZ,Fly,Short,1958,-89050
+BZ,Fly,Long,1991,-84688
+BZ,Outright,Short,3862,86950
+BZ,Outright,Long,3895,-19706
+BZ,Spread,Short,3815,-100612
+BZ,Spread,Long,3721,-84438
+CL,Defly,Short,1301,-92512
+CL,Defly,Long,1245,-74476
+CL,Fly,Short,3946,-84122
+CL,Fly,Long,3995,-77864
+CL,Outright,Short,4323,-51708
+CL,Outright,Long,4445,73698
+CL,Spread,Short,4788,-13422
+CL,Spread,Long,4952,-27390

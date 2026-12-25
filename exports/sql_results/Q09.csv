@@ -1,0 +1,25 @@
+trader_id,desk,net_pnl,desk_avg,desk_rank
+6,Curve,128984,-52316.5,1
+12,Curve,41386,-52316.5,2
+18,Curve,-15474,-52316.5,3
+3,Curve,-39026,-52316.5,4
+24,Curve,-62062,-52316.5,5
+9,Curve,-104274,-52316.5,6
+15,Curve,-178378,-52316.5,7
+21,Curve,-189688,-52316.5,8
+13,Directional,136162,-1344.5,1
+19,Directional,64520,-1344.5,2
+4,Directional,28940,-1344.5,3
+22,Directional,20168,-1344.5,4
+10,Directional,10734,-1344.5,5
+7,Directional,-61382,-1344.5,6
+1,Directional,-97084,-1344.5,7
+16,Directional,-112814,-1344.5,8
+20,Relative Value,99436,-40634.5,1
+5,Relative Value,65116,-40634.5,2
+11,Relative Value,24188,-40634.5,3
+17,Relative Value,-46062,-40634.5,4
+23,Relative Value,-87346,-40634.5,5
+8,Relative Value,-93868,-40634.5,6
+2,Relative Value,-105214,-40634.5,7
+14,Relative Value,-181326,-40634.5,8

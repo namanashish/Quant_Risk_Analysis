@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commodity Futures | Desk Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#101821;--panel:#17232f;--line:#2c3b48;--muted:#9eb0be;--white:#f1f6f7;--accent:#58d1b8;--red:#fa858c;--gold:#e9ba68;--blue:#84b9e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button,select{border:1px solid var(--line);background:#1f2d39;color:var(--white);border-radius:6px;padding:9px 12px}button{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{max-width:1500px;margin:auto;padding:25px 32px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.eyebrow{color:var(--accent);font-weight:650;letter-spacing:.1em;font-size:11px;text-transform:uppercase}h1{font-size:27px;line-height:1.2;margin:5px 0 4px;font-weight:680;letter-spacing:-.6px}h2{font-size:17px;margin:0 0 4px;font-weight:650}p{margin:0;color:var(--muted)}.status{color:var(--gold);background:#2f2b20;border:1px solid #53442c;padding:7px 11px;border-radius:5px;font-size:12px;white-space:nowrap}.shell{max-width:1500px;padding:0 32px 34px;margin:auto}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;padding:12px 18px;color:var(--muted)}.tabs button.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:670}.filters{display:grid;grid-template-columns:repeat(6,minmax(115px,1fr)) auto;gap:10px;align-items:end;margin:18px 0 18px}.field{display:grid;gap:4px}.field label{color:var(--muted);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.05em}.field select{width:100%;min-width:0}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}.kpi{padding:15px 15px 13px;min-height:94px}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:clamp(18px,2.3vw,29px);font-weight:680;letter-spacing:-.6px;margin:3px 0;font-variant-numeric:tabular-nums}.positive{color:var(--accent)}.negative{color:var(--red)}.caption{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.panel{padding:17px;min-width:0}.panel.full{margin-bottom:14px}.panelhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}.plot{display:block;width:100%;height:auto;max-height:315px;overflow:visible}.plot text{font:11px system-ui;fill:var(--muted)}.tablewrap{overflow:auto;max-height:405px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}th{color:var(--muted);font-weight:600;font-size:11px;position:sticky;top:0;background:var(--panel)}th:first-child,td:first-child{text-align:left}.flag{color:var(--gold);font-weight:650}.empty{padding:32px;text-align:center;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding:12px 0}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.note{border-left:3px solid var(--gold);padding:8px 12px;background:#292a24;color:#d5c4a4;margin:12px 0;font-size:12px}#count{margin:0 0 10px}
+@media(max-width:1050px){.filters{grid-template-columns:repeat(4,minmax(100px,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}.panel .plot{max-height:330px}}
+@media(max-width:600px){header{padding:18px 15px 12px;flex-wrap:wrap}.shell{padding:0 15px 20px}.filters{grid-template-columns:repeat(2,minmax(100px,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px}.tabs button{padding:10px}.panel{padding:12px}.panelhead{flex-wrap:wrap}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">Commodity futures analytics</div><h1>Desk Intelligence</h1><p>Performance, curve structures &amp; risk monitoring</p></div><span class="status">SIMULATED DATA · 2025</span></header>
+<main class="shell">
+<nav class="tabs" aria-label="Dashboard pages"><button class="active" data-page="overview">Overview</button><button data-page="traders">Trader performance</button><button data-page="products">Products &amp; structures</button><button data-page="risk">Risk &amp; controls</button></nav>
+<section class="filters" aria-label="Report filters">
+<div class="field"><label for="from">From month</label><select id="from"></select></div>
+<div class="field"><label for="to">To month</label><select id="to"></select></div>
+<div class="field"><label for="desk">Desk</label><select id="desk"></select></div>
+<div class="field"><label for="trader">Trader</label><select id="trader"></select></div>
+<div class="field"><label for="market">Market</label><select id="market"></select></div>
+<div class="field"><label for="structure">Structure</label><select id="structure"></select></div>
+<button id="reset">Reset</button></section>
+<p id="count" aria-live="polite"></p>
+<section class="kpis" id="kpis"></section>
+<section id="content" aria-live="polite"></section>
+<footer>All names, fills, prices, capital allocations and limits are fictional. Realized P&amp;L excludes open positions, including their incurred fees. No mark-to-market, exchange margin or live market data is used.</footer></main>
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('dataset').textContent),$=id=>document.getElementById(id);
+const tr=new Map(D.traders.map(x=>[x[0],x])),ins=new Map(D.instruments.map(x=>[x[0],x])),con=new Map(D.contracts.map(x=>[x[0],x]));
+const legs=new Map(D.instruments.map(x=>[x[0],D.legs.filter(l=>l[0]===x[0])]));
+const num=x=>x==null?'—':Math.round(x).toLocaleString('en-US'),usd=x=>x==null?'—':(x<0?'−$':'$')+num(Math.abs(x)),pct=x=>x==null?'—':x.toFixed(1)+'%',ratio=x=>x==null?'—':x.toFixed(2);
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const colors={accent:'#58d1b8',red:'#fa858c',blue:'#84b9e8',gold:'#e9ba68',grid:'#2c3b48'};
+const months=[...new Set(D.days.map(x=>x[0].slice(0,7)))], option=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>';
+function fill(id,entries,all=true){$(id).innerHTML=(all?option('','All'):'')+entries.map(x=>option(x[0],x[1])).join('')}
+fill('from',months.map(x=>[x,x]),false);fill('to',months.map(x=>[x,x]),false);$('to').value=months.at(-1);
+fill('desk',[...new Set(D.traders.map(x=>x[2]))].map(x=>[x,x]));
+fill('trader',D.traders.map(x=>[x[0],x[1]]));fill('market',[['CL','CL · WTI'],['BZ','BZ · Brent']]);
+fill('structure',[...new Set(D.instruments.map(x=>x[3]))].map(x=>[x,x]));
+let page='overview';
+const filters=['from','to','desk','trader','market','structure'];
+function passes(x){let t=tr.get(x[1]),i=ins.get(x[2]);return (!$('desk').value||t[2]===$('desk').value)&&(!$('trader').value||String(x[1])===$('trader').value)&&(!$('market').value||i[1]===$('market').value)&&(!$('structure').value||i[3]===$('structure').value)}
+function inPeriod(d){return d&&d.slice(0,7)>=$('from').value&&d.slice(0,7)<=$('to').value}
+function stats(rows){let n=rows.length,p=0,g=0,f=0,w=0,pos=0,neg=0,lots=0;for(let x of rows){let y=x[5];p+=y;g+=x[6];f+=x[7];lots+=x[8];if(y>0){w++;pos+=y}else if(y<0)neg-=y}return {n,p,g,f,w,lots,win:n?100*w/n:null,pf:neg?pos/neg:null,avg:n?p/n:null}}
+function group(rows,key){let m=new Map;for(let x of rows){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return [...m].map(([k,r])=>({k,r,...stats(r)}))}
+function series(rows){let m=new Map(D.days.filter(x=>inPeriod(x[0])).map(x=>[x[0],0]));for(let x of rows)m.set(x[4],(m.get(x[4])||0)+x[5]);let cum=0,peak=0,dd=0;return [...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,p])=>{cum+=p;peak=Math.max(peak,cum);dd=Math.max(dd,peak-cum);return {d,p,cum,drawdown:peak-cum,maxdd:dd}})}
+const panel=(title,sub,body)=>'<article class="panel"><div class="panelhead"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'+body+'</article>';
+const full=(title,sub,body)=>'<article class="panel full"><div class="panelhead"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'+body+'</article>';
+function table(headers,rows){if(!rows.length)return '<div class="empty">No matching records.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function line(data,key,color){if(!data.length)return '<div class="empty">No sessions selected.</div>';const W=760,H=255,L=72,R=15,T=13,B=31,vals=data.map(d=>d[key]),min=Math.min(0,...vals),max=Math.max(0,...vals),span=max-min||1;const X=i=>L+(W-L-R)*i/Math.max(1,data.length-1),Y=y=>T+(H-T-B)*(max-y)/span;let svg='<svg class="plot" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(key)+' line chart">';
+for(let k=0;k<=4;k++){let y=min+span*k/4,yp=Y(y);svg+='<line x1="'+L+'" y1="'+yp+'" x2="'+(W-R)+'" y2="'+yp+'" stroke="'+colors.grid+'"/><text x="'+(L-7)+'" y="'+(yp+4)+'" text-anchor="end">'+esc(usd(y))+'</text>'}
+let points=data.map((d,i)=>X(i)+','+Y(d[key])).join(' ');svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.3" stroke-linejoin="round"/>';let step=Math.max(1,Math.ceil(data.length/6));for(let i=0;i<data.length;i+=step)svg+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(data[i].d.slice(5))+'</text>';for(let i=0;i<data.length;i++){let d=data[i];svg+='<circle cx="'+X(i)+'" cy="'+Y(d[key])+'" r="4" fill="transparent"><title>'+esc(d.d+' · '+usd(d[key]))+'</title></circle>'}return svg+'</svg>'}
+function bars(data,key,labels){if(!data.length)return '<div class="empty">No matching records.</div>';const W=540,H=Math.max(195,36*data.length+28),L=130,R=72,max=Math.max(1,...data.map(v=>Math.abs(v[key]))),half=(W-L-R)/2,zero=L+half;let s='<svg class="plot" style="max-height:none" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Net P&L bar chart"><line x1="'+zero+'" x2="'+zero+'" y1="8" y2="'+(H-10)+'" stroke="'+colors.grid+'"/>';data.forEach((v,i)=>{let y=19+i*36,x=half*v[key]/max,w=Math.abs(x),label=labels?labels(v):v.k;s+='<text x="2" y="'+(y+10)+'">'+esc(label)+'</text><rect x="'+(x<0?zero+x:zero)+'" y="'+y+'" width="'+Math.max(0,w)+'" height="15" rx="2" fill="'+(x<0?colors.red:colors.accent)+'"><title>'+esc(label+' '+usd(v[key]))+'</title></rect><text x="'+(W-3)+'" y="'+(y+12)+'" text-anchor="end">'+esc(usd(v[key]))+'</text>'});return s+'</svg>'}
+function kpi(label,value,caption,cls=''){return '<article class="kpi"><div class="label">'+esc(label)+'</div><div class="value '+cls+'">'+esc(value)+'</div><div class="caption">'+esc(caption)+'</div></article>'}
+function sign(x){return x<0?'negative':x>0?'positive':''}
+function riskStats(s,traderRows){const capital=traderRows.reduce((a,x)=>a+x[3],0);if(!capital||!s.length)return [null,null];let ret=s.map(x=>x.p/capital),mu=ret.reduce((a,b)=>a+b,0)/ret.length,sd=Math.sqrt(ret.reduce((a,b)=>a+(b-mu)**2,0)/ret.length),down=Math.sqrt(ret.reduce((a,b)=>a+Math.min(0,b)**2,0)/ret.length);return [sd?mu/sd*Math.sqrt(252):null,down?mu/down*Math.sqrt(252):null]}
+function render(){
+if($('from').value>$('to').value){$('to').value=$('from').value}
+const rows=D.trades.filter(x=>x[4]&&passes(x)&&inPeriod(x[4])),s=series(rows),st=stats(rows),dd=s.at(-1)?.maxdd??0;
+const traders=D.traders.filter(t=>(!$('desk').value||t[2]===$('desk').value)&&(!$('trader').value||String(t[0])===$('trader').value));
+const rt=riskStats(s,traders);
+$('count').textContent=num(rows.length)+' closed positions matching filters · '+$('from').value+' to '+$('to').value;
+$('kpis').innerHTML=[kpi('Realized net P&L',usd(st.p),'After simulated closed-trade fees',sign(st.p)),kpi('Closed positions',num(st.n),num(st.lots)+' structure lots'),kpi('Win rate',pct(st.win),'Positive net P&L / all closed'),kpi('Profit factor',ratio(st.pf),'Net gains / absolute net losses'),kpi('Maximum drawdown',usd(dd),'Daily realized curve · zero baseline',dd?'negative':'')].join('');
+let G=group(rows,x=>x[1]).sort((a,b)=>b.p-a.p),M=group(rows,x=>ins.get(x[2])[1]),structures=group(rows,x=>ins.get(x[2])[3]).sort((a,b)=>b.p-a.p),monthly=group(rows,x=>x[4].slice(0,7)).sort((a,b)=>a.k.localeCompare(b.k)),body='';
+if(page==='overview'){
+ body='<div class="grid">'+panel('Cumulative realized P&L','USD · closed positions by exit date',line(s,'cum',colors.accent))+panel('Market contribution','Net P&L by underlying',bars(M,'p'))+'</div><div class="grid">'+panel('Monthly realized results','Net P&L, trade count and win rate',table(['Month','Net P&L','Trades','Win rate'],monthly.map(x=>[x.k,usd(x.p),num(x.n),pct(x.win)])))+panel('Structure contribution','Net P&L by structure type',bars(structures,'p'))+'</div>';
+}else if(page==='traders'){
+body='<div class="grid">'+panel('Top trader performance','Net P&L · selected period',bars(G.slice(0,8),'p',x=>tr.get(x.k)[1]))+panel('Selected performance','Annualized risk ratios using weekday realized returns',table(['Metric','Value'],[['Sharpe (zero risk-free rate)',ratio(rt[0])],['Sortino (zero target)',ratio(rt[1])],['Average trade',usd(st.avg)],['Total fees',usd(st.f)],['Gross P&L',usd(st.g)]]))+'</div>';
+body+=full('Trader leaderboard','Capital is fixed simulated allocation; filtered returns use full allocated capital, not margin.',table(['Trader','Desk','Trades','Net P&L','Win rate','Profit factor','Return on capital'],G.map(x=>{let t=tr.get(x.k);return [t[1],t[2],num(x.n),usd(x.p),pct(x.win),ratio(x.pf),pct(100*x.p/t[3])]})));
+}else if(page==='products'){
+body='<div class="grid">'+panel('Market P&L','CL vs BZ',bars(M,'p'))+panel('Curve structures','Outright, spread, fly, defly',bars(structures,'p'))+'</div>';
+const productRows=group(rows,x=>x[2]).sort((a,b)=>b.p-a.p);
+body+=full('Instrument performance','Prices are fixed-forward simulation instruments; lots across different structures are not economically identical.',table(['Instrument','Market','Structure','Trades','Net P&L','Fees','Win rate'],productRows.map(x=>{let i=ins.get(x.k);return [i[2],i[1],i[3],num(x.n),usd(x.p),usd(x.f),pct(x.win)]})));
+}else{
+const snapshots=D.trades.filter(x=>!x[4]&&passes(x)),e=new Map;
+for(let x of snapshots)for(let l of legs.get(x[2])){let k=x[1]+':'+l[1];e.set(k,(e.get(k)||0)+x[8]*x[9]*l[2])}
+const exposures=[...e].map(([k,v])=>{let [tid,cid]=k.split(':').map(Number),t=tr.get(tid),c=con.get(cid);return [t[1],c[2],v,t[5],Math.abs(v)>t[5]?'BREACH':'Within limit']}).filter(x=>x[2]).sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]));
+const oversized=rows.filter(x=>x[8]>tr.get(x[1])[4]).length,breaches=exposures.filter(x=>x[4]==='BREACH').length;
+let streaks=[];for(let g of G){let run=0,best=0,loss=0,bestLoss=0;for(let x of g.r){if(x[5]<0){run++;loss+=x[5];if(run>best||run===best&&loss<bestLoss){best=run;bestLoss=loss}}else{run=0;loss=0}}streaks.push([tr.get(g.k)[1],best,usd(bestLoss)])}streaks.sort((a,b)=>b[1]-a[1]);
+body='<div class="grid">'+panel('Daily realized drawdown','USD below the running realized peak',line(s,'drawdown',colors.red))+panel('Rule-based controls','Illustrative limits; not exchange risk measures',table(['Control','Count'],[['Oversized closed trades in period',num(oversized)],['Open positions at 2025-12-31',num(snapshots.length)],['Snapshot leg-limit breaches',num(breaches)]]))+'</div>';
+body+=full('Open contract exposure · 2025-12-31','Snapshot ignores month filters; trader, desk, market and structure filters apply. Net lots use signed leg ratios.',table(['Trader','Contract','Net leg lots','Limit','Status'],exposures));
+body+=full('Longest consecutive losing trades','Within filtered closed trades ordered by exit time and trade ID; filter changes can change streaks.',table(['Trader','Length','Streak loss'],streaks));
+}
+$('content').innerHTML=body;
+}
+for(let id of filters)$(id).addEventListener('change',render);
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('reset').addEventListener('click',()=>{for(let id of filters)$(id).value='';$('from').value=months[0];$('to').value=months.at(-1);render()});
+render();
+</script></body></html>

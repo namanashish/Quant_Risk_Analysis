@@ -1,0 +1,109 @@
+{
+  "engine": "SQLite 3.55.0",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "query": "SELECT COUNT(*),SUM(net_pnl_usd) FROM trades WHERE trader_id=? AND exit_day BETWEEN ? AND ? AND status='CLOSED'",
+  "parameters": [
+    7,
+    "2025-04-01",
+    "2025-06-30"
+  ],
+  "result": [
+    [
+      510,
+      2932
+    ]
+  ],
+  "repetitions": 31,
+  "baseline_ms": 3.28859,
+  "indexed_ms": 0.16104,
+  "reduction_pct": 95.1,
+  "plan_columns": [
+    "id",
+    "parent",
+    "notused",
+    "detail"
+  ],
+  "baseline_plan": [
+    [
+      3,
+      0,
+      216,
+      "SCAN trades"
+    ]
+  ],
+  "indexed_plan": [
+    [
+      4,
+      0,
+      49,
+      "SEARCH trades USING INDEX ix_trades_trader_exit (trader_id=? AND exit_day>? AND exit_day<?)"
+    ]
+  ],
+  "baseline_samples_ms": [
+    3.577806,
+    3.501534,
+    4.22832,
+    3.956238,
+    3.405998,
+    3.368129,
+    3.295264,
+    3.226356,
+    8.459188,
+    2.764415,
+    3.369824,
+    3.608941,
+    3.869821,
+    3.487826,
+    3.288592,
+    3.163911,
+    3.159271,
+    3.367286,
+    3.261558,
+    3.15591,
+    3.186356,
+    3.745192,
+    3.250952,
+    3.208432,
+    3.038942,
+    3.127207,
+    3.365029,
+    3.015845,
+    3.195665,
+    3.119661,
+    3.003804
+  ],
+  "indexed_samples_ms": [
+    0.398876,
+    0.217415,
+    0.258264,
+    0.172187,
+    0.161039,
+    0.159348,
+    0.157214,
+    0.26579,
+    0.161576,
+    0.157022,
+    0.235498,
+    0.161835,
+    0.222876,
+    0.158654,
+    0.155952,
+    0.157109,
+    0.156516,
+    0.158424,
+    0.188532,
+    0.2424,
+    0.213632,
+    0.160558,
+    0.156804,
+    0.194468,
+    0.157905,
+    0.155975,
+    0.176616,
+    0.157326,
+    0.156009,
+    0.24035,
+    0.160345
+  ],
+  "note": "Single selective lookup, warm cache; not average project-wide improvement. MySQL FK indexes may already exist. Rerun locally."
+}

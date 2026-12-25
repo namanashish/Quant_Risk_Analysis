@@ -1,0 +1,1 @@
+Dashboard JS smoke test passed: all 4 tabs, market/trader filters, empty result, reset.
