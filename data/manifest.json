@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "simulated": true,
+  "period": "2025-01-01 to 2025-12-31",
+  "trade_records": 50000,
+  "closed_trades": 49500,
+  "open_trades": 500,
+  "fills": 99500,
+  "revision_records": 7450,
+  "traders": 24,
+  "instruments": 20,
+  "markets": 2,
+  "structures": 4,
+  "realized_net_pnl_usd": -754364
+}
